@@ -1,0 +1,1352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080D1A">
+
+    <meta name="description" content="BashoraX — Web Development, Data Analytics and Shopify Development. Building digital experiences and turning data into direction.">
+
+    <meta name="author" content="Bashir">
+    <meta name="robots" content="index, follow">
+
+    <title>BashoraX | Web Developer & Data Analyst</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <!-- Logo and FAQ Styling -->
+    <style>
+        /* SIGNATURE LOGO */
+
+        .brand-signature {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 2px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .brand-script {
+            font-family: "Allura", cursive;
+            font-size: 2.7rem;
+            font-weight: 400;
+            color: #F1F5F9;
+        }
+
+        .brand-x {
+            font-family: "Manrope", sans-serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+
+            background: linear-gradient(
+                135deg,
+                #22D3EE,
+                #3B82F6,
+                #A855F7
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* FAQ SECTION */
+
+        .faq-section {
+            background: rgba(16, 28, 48, 0.22);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 75px;
+            align-items: start;
+        }
+
+        .faq-intro {
+            position: sticky;
+            top: 120px;
+        }
+
+        .faq-intro h2 {
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            letter-spacing: -2px;
+            line-height: 1.15;
+        }
+
+        .faq-intro > p:last-child {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 20px;
+            line-height: 1.9;
+        }
+
+        .faq-list {
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-item summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            padding: 24px 4px;
+
+            list-style: none;
+            cursor: pointer;
+
+            font-family: var(--heading-font);
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text);
+
+            transition: color 0.3s ease;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary:hover {
+            color: var(--cyan);
+        }
+
+        .faq-plus {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+
+            display: grid;
+            place-items: center;
+
+            border: 1px solid var(--border-bright);
+            border-radius: 8px;
+
+            color: var(--cyan);
+            font-size: 1.15rem;
+
+            transition:
+                transform 0.3s ease,
+                background 0.3s ease;
+        }
+
+        .faq-item[open] .faq-plus {
+            transform: rotate(45deg);
+            background: rgba(59, 130, 246, 0.12);
+        }
+
+        .faq-answer {
+            padding: 0 45px 24px 4px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            line-height: 1.9;
+
+            animation: faq-appear 0.35s ease;
+        }
+
+        .faq-answer a {
+            color: var(--cyan);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        @keyframes faq-appear {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .faq-contact {
+            margin-top: 28px;
+            padding: 20px;
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .faq-contact p {
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .faq-contact a {
+            display: inline-block;
+            color: var(--cyan);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 850px) {
+            .faq-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .faq-intro {
+                position: static;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .brand-script {
+                font-size: 2.35rem;
+            }
+
+            .brand-x {
+                font-size: 1.4rem;
+            }
+
+            .faq-item summary {
+                font-size: 0.87rem;
+                padding-block: 20px;
+            }
+
+            .faq-answer {
+                padding-right: 15px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+    <script src="js/interactions.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <header class="site-header">
+        <div class="container nav-wrapper">
+
+            <a href="#home"
+               class="brand brand-signature"
+               aria-label="BashoraX home">
+
+                <span class="brand-script">Bashora</span>
+                <span class="brand-x">X</span>
+
+            </a>
+
+            <button class="menu-toggle"
+                    data-menu-toggle
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="primary-navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav class="primary-navigation" id="primary-navigation">
+
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#expertise">Expertise</a>
+                <a href="#work">Projects</a>
+                <a href="#faq">FAQ</a>
+
+                <a href="#contact" class="nav-contact">
+                    Let's talk <span>↗</span>
+                </a>
+
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="hero-section container" id="home">
+
+            <div class="hero-content reveal">
+
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    WEB DEVELOPMENT · DATA · DIGITAL SOLUTIONS
+                </div>
+
+                <p class="eyebrow">
+                    HELLO, I'M BASHIR. WELCOME TO BASHORAX.
+                </p>
+
+                <h1>
+                    Building digital
+                    experiences.
+
+                    <span class="gradient-text">
+                        Turning data into direction.
+                    </span>
+                </h1>
+
+                <p class="hero-description">
+                    I develop modern web applications, build high-performing
+                    e-commerce experiences and transform data into meaningful
+                    business insights.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#work" class="button button-primary">
+                        Explore my work <span>↗</span>
+                    </a>
+
+                    <a href="#contact" class="button button-secondary">
+                        Let's connect
+                    </a>
+
+                </div>
+
+                <div class="hero-skills">
+                    <span>Python</span>
+                    <span>Django</span>
+                    <span>JavaScript</span>
+                    <span>Shopify</span>
+                    <span>Power BI</span>
+                    <span>SQL</span>
+                </div>
+
+            </div>
+
+
+            <!-- ANIMATED HERO VISUAL -->
+
+            <div class="hero-visual reveal">
+
+                <div class="visual-glow"></div>
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="floating-tag floating-tag-top">
+                    <span class="tag-indicator"></span>
+                    Digital Development
+                </div>
+
+                <div class="visual-window">
+
+                    <div class="window-toolbar">
+
+                        <div class="window-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <span class="window-address">
+                            bashorax / workspace
+                        </span>
+
+                        <span class="window-menu">•••</span>
+
+                    </div>
+
+
+                    <div class="window-content">
+
+                        <p class="visual-label">
+                            BASHORAX / DIGITAL SYSTEMS
+                        </p>
+
+                        <h2>
+                            Build.<br>
+                            Analyse.<br>
+                            <span class="gradient-text">Innovate.</span>
+                        </h2>
+
+
+                        <div class="visual-chart">
+
+                            <div class="chart-heading">
+
+                                <span>DATA TO INSIGHTS</span>
+                                <span class="chart-status">LIVE CONCEPT</span>
+
+                            </div>
+
+                            <svg viewBox="0 0 420 120"
+                                 role="img"
+                                 aria-label="Decorative rising data graph"
+                                 preserveAspectRatio="none">
+
+                                <defs>
+
+                                    <linearGradient id="chartGradient"
+                                                    x1="0" y1="0"
+                                                    x2="0" y2="1">
+
+                                        <stop offset="0%"
+                                              stop-color="#60A5FA"
+                                              stop-opacity=".35"/>
+
+                                        <stop offset="100%"
+                                              stop-color="#60A5FA"
+                                              stop-opacity="0"/>
+
+                                    </linearGradient>
+
+                                </defs>
+
+
+                                <path
+                                    d="M0 100 C45 95 55 70 100 78 S155 45 205 58 S265 20 310 38 S370 12 420 5 L420 120 L0 120 Z"
+                                    fill="url(#chartGradient)"/>
+
+                                <path
+                                    d="M0 100 C45 95 55 70 100 78 S155 45 205 58 S265 20 310 38 S370 12 420 5"
+                                    fill="none"
+                                    stroke="#60A5FA"
+                                    stroke-width="3"
+                                    stroke-linecap="round"/>
+
+                            </svg>
+
+                        </div>
+
+
+                        <div class="visual-tech">
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>SQL</span>
+                            <span>Shopify</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="floating-tag floating-tag-bottom">
+                    <span class="tag-icon">✦</span>
+                    Ideas into solutions
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             DISCIPLINES
+        ====================================== -->
+
+        <section class="discipline-strip container reveal">
+
+            <p>WHAT I WORK ACROSS</p>
+
+            <div class="discipline-items">
+
+                <span>Web Development</span>
+                <span>Data Analytics</span>
+                <span>Shopify Development</span>
+                <span>Digital Automation</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ABOUT
+        ====================================== -->
+
+        <section class="section container" id="about">
+
+            <div class="section-heading reveal">
+
+                <p class="eyebrow">01 / ABOUT ME</p>
+
+                <h2>
+                    Technology is more powerful
+                    when it <span class="gradient-text">solves real problems.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="about-grid">
+
+                <div class="about-main reveal">
+
+                    <p>
+                        I'm Bashir, a technology-focused professional
+                        interested in building practical digital solutions
+                        and helping businesses work smarter.
+                    </p>
+
+                    <p>
+                        My work spans web development, e-commerce
+                        development and data analytics. I enjoy taking
+                        complex requirements and turning them into
+                        functional, well-organised solutions.
+                    </p>
+
+                    <p>
+                        From developing a ticketing platform with Django
+                        to customising Shopify experiences and working
+                        with business data, I approach each project with
+                        a focus on functionality, usability and quality.
+                    </p>
+
+                    <a href="#contact" class="text-link">
+                        Let's work together <span>↗</span>
+                    </a>
+
+                </div>
+
+
+                <div class="about-side reveal">
+
+                    <div class="about-detail">
+
+                        <span class="detail-number">01</span>
+
+                        <div>
+                            <h3>Build</h3>
+                            <p>Web applications and digital products.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-detail">
+
+                        <span class="detail-number">02</span>
+
+                        <div>
+                            <h3>Understand</h3>
+                            <p>Business data, patterns and insights.</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-detail">
+
+                        <span class="detail-number">03</span>
+
+                        <div>
+                            <h3>Improve</h3>
+                            <p>Digital experiences and business workflows.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EXPERTISE
+        ====================================== -->
+
+        <section class="section expertise-section" id="expertise">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <p class="eyebrow">02 / WHAT I DO</p>
+
+                    <h2>
+                        Three disciplines.
+                        <span class="gradient-text">One digital mindset.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        Different technical capabilities, working towards
+                        one objective: building useful solutions.
+                    </p>
+
+                </div>
+
+
+                <div class="service-grid">
+
+                    <article class="service-card reveal">
+
+                        <span class="service-index">01 / DEVELOPMENT</span>
+
+                        <div class="service-icon">⌘</div>
+
+                        <h3>Web Development</h3>
+
+                        <p>
+                            Developing responsive websites, dynamic web
+                            applications and custom digital solutions.
+                        </p>
+
+                        <div class="service-tags">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>APIs</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <span class="service-index">02 / ANALYTICS</span>
+
+                        <div class="service-icon">⌁</div>
+
+                        <h3>Data Analytics</h3>
+
+                        <p>
+                            Working with data to discover patterns,
+                            communicate insights and support better
+                            business decisions.
+                        </p>
+
+                        <div class="service-tags">
+                            <span>Excel</span>
+                            <span>Power BI</span>
+                            <span>SQL</span>
+                            <span>Python</span>
+                            <span>Reporting</span>
+                        </div>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <span class="service-index">03 / E-COMMERCE</span>
+
+                        <div class="service-icon">◇</div>
+
+                        <h3>Shopify Development</h3>
+
+                        <p>
+                            Building and customising Shopify stores,
+                            integrating useful applications and improving
+                            e-commerce workflows.
+                        </p>
+
+                        <div class="service-tags">
+                            <span>Shopify</span>
+                            <span>Liquid</span>
+                            <span>Theme Customisation</span>
+                            <span>Integrations</span>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROJECTS
+        ====================================== -->
+
+        <section class="section container" id="work">
+
+            <div class="work-heading reveal">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">03 / SELECTED WORK</p>
+
+                    <h2>
+                        Projects that
+                        <span class="gradient-text">bring ideas to life.</span>
+                    </h2>
+
+                    <p class="section-description">
+                        A selection of development, e-commerce and
+                        automation work.
+                    </p>
+
+                </div>
+
+                <a href="projects.html" class="text-link">
+                    Explore projects <span>↗</span>
+                </a>
+
+            </div>
+
+
+            <div class="project-grid">
+
+                <!-- TIKEA -->
+
+                <article class="project-card reveal">
+
+                    <div class="project-art art-tikea">
+
+                        <div class="mock-browser">
+
+                            <div class="mock-browser-top">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <small>tikea.co</small>
+                            </div>
+
+                            <div class="mock-ticket">
+
+                                <span>EVENT EXPERIENCE</span>
+
+                                <strong>Make every event count.</strong>
+
+                                <div class="ticket-lines">
+                                    <i></i><i></i><i></i>
+                                </div>
+
+                                <div class="ticket-bottom">
+                                    TICKETING PLATFORM
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <span class="art-label">FULL-STACK WEB APP</span>
+
+                    </div>
+
+
+                    <div class="project-content">
+
+                        <div class="project-category">
+                            DJANGO · PYTHON · PAYMENT INTEGRATION
+                        </div>
+
+                        <h3>Tikea — Ticketing Platform</h3>
+
+                        <p>
+                            Development of an event ticketing platform
+                            featuring dynamic event management, custom
+                            registration, tiered tickets, seat selection,
+                            payment integration and digital ticketing.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>Django</span>
+                            <span>Python</span>
+                            <span>Tilopay</span>
+                            <span>Seats.io</span>
+                        </div>
+
+                        <a href="https://tikea.co/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-link">
+                            Visit live platform <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CROP CIRCLE ARCHIVE -->
+
+                <article class="project-card reveal">
+
+                    <div class="project-art art-archive">
+
+                        <div class="archive-shape">
+                            <div class="archive-ring ring-one"></div>
+                            <div class="archive-ring ring-two"></div>
+                            <div class="archive-ring ring-three"></div>
+                        </div>
+
+                        <div class="archive-caption">
+                            <span>THE ARCHIVE</span>
+                            <strong>Explore the unknown.</strong>
+                            <small>SEARCH · FILTER · DISCOVER</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-content">
+
+                        <div class="project-category">
+                            SHOPIFY · CUSTOM THEME DEVELOPMENT
+                        </div>
+
+                        <h3>Crop Circle Archive</h3>
+
+                        <p>
+                            Custom Shopify development featuring an
+                            interactive archive, structured metaobjects,
+                            product metafields, search and year filtering,
+                            and supporting content pages.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>Shopify</span>
+                            <span>Liquid</span>
+                            <span>Metaobjects</span>
+                            <span>CSS</span>
+                        </div>
+
+                        <a href="https://cropcirclearchive.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-link">
+                            Visit live website <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ECO LIFE -->
+
+                <article class="project-card reveal">
+
+                    <div class="project-art art-eco">
+
+                        <div class="eco-panel">
+
+                            <span>ECO LIFE + MAMAS</span>
+
+                            <strong>
+                                Everyday essentials.<br>
+                                Thoughtfully bundled.
+                            </strong>
+
+                            <div class="eco-products">
+                                <div>01</div>
+                                <div>02</div>
+                                <div>03</div>
+                            </div>
+
+                            <small>PRODUCT & KIT ARCHITECTURE</small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-content">
+
+                        <div class="project-category">
+                            SHOPIFY · E-COMMERCE ARCHITECTURE
+                        </div>
+
+                        <h3>Eco Life + Mamas</h3>
+
+                        <p>
+                            Shopify storefront optimisation and product
+                            architecture for a multi-category e-commerce
+                            experience, including ready-made kit concepts
+                            and product planning.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>Shopify</span>
+                            <span>Product Architecture</span>
+                            <span>Store Optimisation</span>
+                        </div>
+
+                        <a href="https://ecolife-market.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-link">
+                            Visit live website <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <!-- BEST BUY NETPARCEL -->
+
+                <article class="project-card reveal">
+
+                    <div class="project-art art-automation">
+
+                        <div class="terminal-card">
+
+                            <div class="terminal-heading">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <small>workflow.py</small>
+                            </div>
+
+                            <div class="terminal-code">
+
+                                <p><b>import</b> asyncio</p>
+                                <p><b>import</b> httpx</p>
+                                <p>&nbsp;</p>
+
+                                <p class="terminal-highlight">
+                                    async def sync_tracking():
+                                </p>
+
+                                <p>&nbsp;&nbsp;fetch_orders()</p>
+                                <p>&nbsp;&nbsp;update_tracking()</p>
+                                <p>&nbsp;&nbsp;sync_shipments()</p>
+
+                                <p class="terminal-success">
+                                    # workflow automation
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="project-content">
+
+                        <div class="project-category">
+                            PYTHON · API INTEGRATION · AUTOMATION
+                        </div>
+
+                        <h3>Best Buy × NetParcel Automation</h3>
+
+                        <p>
+                            A shipping workflow automation project
+                            connecting order management, shipment
+                            information and tracking synchronisation
+                            through API integrations.
+                        </p>
+
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>HTTPX</span>
+                            <span>REST APIs</span>
+                            <span>SQLite</span>
+                        </div>
+
+                        <span class="project-note">
+                            Technical project documentation in preparation.
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <div class="additional-work reveal">
+
+                <span class="additional-icon">+</span>
+
+                <div>
+
+                    <h3>More experience beyond these projects</h3>
+
+                    <p>
+                        Shopify app integrations, review systems,
+                        marketplace catalog management, WooCommerce
+                        and Amazon integrations, and shipping workflows.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MY APPROACH
+        ====================================== -->
+
+        <section class="approach-section section">
+
+            <div class="container approach-grid">
+
+                <div class="section-heading reveal">
+
+                    <p class="eyebrow">04 / MY APPROACH</p>
+
+                    <h2>
+                        From the first idea
+                        to the <span class="gradient-text">final solution.</span>
+                    </h2>
+
+                </div>
+
+
+                <div class="approach-list">
+
+                    <div class="approach-item reveal">
+
+                        <span>01</span>
+
+                        <div>
+                            <h3>Understand</h3>
+                            <p>
+                                Understand the problem, objectives
+                                and requirements.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="approach-item reveal">
+
+                        <span>02</span>
+
+                        <div>
+                            <h3>Design & Develop</h3>
+                            <p>
+                                Plan and build practical,
+                                user-focused solutions.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="approach-item reveal">
+
+                        <span>03</span>
+
+                        <div>
+                            <h3>Test & Refine</h3>
+                            <p>
+                                Test functionality, improve usability
+                                and address issues.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="approach-item reveal">
+
+                        <span>04</span>
+
+                        <div>
+                            <h3>Deliver</h3>
+                            <p>
+                                Prepare the solution for practical use
+                                and future improvement.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FREQUENTLY ASKED QUESTIONS
+        ====================================== -->
+
+        <section class="section faq-section" id="faq">
+
+            <div class="container faq-layout">
+
+                <div class="faq-intro reveal">
+
+                    <p class="eyebrow">05 / FAQ</p>
+
+                    <h2>
+                        Questions?
+                        <span class="gradient-text">
+                            I've got answers.
+                        </span>
+                    </h2>
+
+                    <p>
+                        Here's some useful information about my work,
+                        technical services and how we can collaborate.
+                    </p>
+
+                    <div class="faq-contact">
+
+                        <p>
+                            Have another question or a project in mind?
+                        </p>
+
+                        <a href="#contact">
+                            Get in touch with me ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="faq-list">
+
+                    <details class="faq-item reveal">
+
+                        <summary>
+                            What services do you offer?
+
+                            <span class="faq-plus">+</span>
+                        </summary>
+
+                        <div class="faq-answer">
+                            I work across three main areas: web development,
+                            data analytics and Shopify development. This
+                            includes building websites and web applications,
+                            developing e-commerce experiences, integrating
+                            applications and analysing business data.
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item reveal">
+
+                        <summary>
+                            What technologies and tools do you work with?
+
+                            <span class="faq-plus">+</span>
+                        </summary>
+
+                        <div class="faq-answer">
+                            My technology stack includes HTML, CSS,
+                            JavaScript, Python, Django, SQL, Git and GitHub.
+                            For analytics, I work with Excel and Power BI.
+                            For e-commerce, I work with Shopify, Liquid,
+                            themes and third-party application integrations.
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item reveal">
+
+                        <summary>
+                            Do you build custom websites and web applications?
+
+                            <span class="faq-plus">+</span>
+                        </summary>
+
+                        <div class="faq-answer">
+                            Yes. I work on responsive websites and
+                            custom web applications, including projects
+                            involving backend functionality, databases,
+                            API integrations and payment workflows.
+                            The technology depends on the project's
+                            requirements.
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item reveal">
+
+                        <summary>
+                            Do you work exclusively with Shopify?
+
+                            <span class="faq-plus">+</span>
+                        </summary>
+
+                        <div class="faq-answer">
+                            No. Shopify is one of my areas of expertise,
+                            but my work also includes general web
+                            development, Django and Python applications,
+                            API integrations, automation and data analytics.
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item reveal">
+
+                        <summary>
+                            Can you help businesses understand their data?
+
+                            <span class="faq-plus">+</span>
+                        </summary>
+
+                        <div class="faq-answer">
+                            Yes. I work with tools such as Excel, Power BI,
+                            SQL and Python to organise data, analyse
+                            information, build reports and create
+                            visualisations that help communicate
+                            business insights.
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item reveal">
+
+                        <summary>
+                            How do I start a project with you?
+
+                            <span class="faq-plus">+</span>
+                        </summary>
+
+                        <div class="faq-answer">
+                            Start by sending me a message through the
+                            contact section. Include a brief description
+                            of your idea, the problem you want to solve
+                            and any relevant requirements. We can then
+                            discuss the scope and appropriate next steps.
+                        </div>
+
+                    </details>
+
+
+                    <details class="faq-item reveal">
+
+                        <summary>
+                            Do you offer ongoing support and maintenance?
+
+                            <span class="faq-plus">+</span>
+                        </summary>
+
+                        <div class="faq-answer">
+                            Ongoing support and maintenance can be discussed
+                            based on the project. We can establish the
+                            required support, updates and improvements
+                            as part of the project agreement.
+                        </div>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTACT
+        ====================================== -->
+
+        <section class="section container" id="contact">
+
+            <div class="contact-card reveal">
+
+                <div class="contact-glow"></div>
+
+                <p class="eyebrow">06 / LET'S CONNECT</p>
+
+                <h2>
+                    Have a project in mind?
+                    <span class="gradient-text">
+                        Let's build something meaningful.
+                    </span>
+                </h2>
+
+                <p>
+                    Whether it's a web application, an analytics project
+                    or an e-commerce solution, I'd be glad to hear about it.
+                </p>
+
+                <a href="mailto:bashiroyekangunpay@gmail.com"
+                   class="button button-primary">
+                    Start a conversation <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <a href="#home"
+               class="brand brand-signature"
+               aria-label="BashoraX home">
+
+                <span class="brand-script">Bashora</span>
+                <span class="brand-x">X</span>
+
+            </a>
+
+
+            <p>
+                Building digital experiences with purpose.
+            </p>
+
+
+            <div class="footer-links">
+
+                <a href="https://github.com/Bashirdamilare/BashoraX"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+                <a href="mailto:bashiroyekangunpay@gmail.com">
+                    Email ↗
+                </a>
+
+            </div>
+
+
+            <p class="copyright">
+                © <span data-current-year>2026</span> BashoraX.
+                All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
